@@ -17,7 +17,7 @@ function Ticker() {
                 <span className="whitespace-nowrap px-6 font-serif-sc text-sm tracking-[0.25em] text-ivory-dim">
                   {s}
                 </span>
-                <span className="h-1.5 w-1.5 rotate-45 bg-cin" />
+                <span className={`h-1.5 w-1.5 rotate-45 ${i % 2 === 0 ? "bg-cin" : "bg-fen"}`} />
               </span>
             ))}
           </div>
@@ -57,6 +57,11 @@ export default function Hero() {
       <div
         className="pointer-events-none absolute -left-40 top-10 h-[560px] w-[560px] rounded-full opacity-[0.14]"
         style={{ background: "radial-gradient(circle, #c9a25e 0%, transparent 65%)" }}
+      />
+      {/* fan-color glow 应援色 */}
+      <div
+        className="pointer-events-none absolute -right-28 bottom-14 h-[500px] w-[500px] rounded-full opacity-[0.11]"
+        style={{ background: "radial-gradient(circle, #ee8fa8 0%, transparent 65%)" }}
       />
 
       <div className="relative mx-auto grid min-h-screen max-w-7xl grid-cols-1 items-center gap-14 px-6 pb-16 pt-28 md:pt-32 lg:grid-cols-12 lg:gap-6 lg:px-10">
@@ -139,12 +144,12 @@ export default function Hero() {
           <Reveal delay={200} className="relative mx-auto flex max-w-md items-center justify-center lg:max-w-none">
             <div className="relative w-[290px] sm:w-[380px] lg:w-[460px]">
               <Vinyl className="w-full" />
-              {/* seal stamp */}
+              {/* seal stamp · 应援色 */}
               <div
-                className="animate-drift absolute -right-3 top-2 flex h-16 w-16 -rotate-6 items-center justify-center border border-cin/70 bg-cin/15 backdrop-blur-[2px] sm:-right-6"
+                className="animate-drift absolute -right-3 top-2 flex h-16 w-16 -rotate-6 items-center justify-center border border-fen/70 bg-fen/15 backdrop-blur-[2px] sm:-right-6"
                 aria-hidden="true"
               >
-                <span className="font-brush text-4xl text-cin">杰</span>
+                <span className="font-brush text-4xl text-fen">杰</span>
               </div>
               {/* era card */}
               <div className="absolute -bottom-5 -left-2 border border-gold/30 bg-ink/85 px-5 py-3 backdrop-blur-sm sm:-left-8">

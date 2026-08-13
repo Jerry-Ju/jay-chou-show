@@ -9,6 +9,8 @@
   --color-cin: #c9502e;
   --color-cin-deep: #a03a20;
   --color-gold: #c9a25e;
+  --color-fen: #ee8fa8;
+  --color-fen-deep: #d76f8c;
 
   --font-brush: "Ma Shan Zheng", "Noto Serif SC", serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -29,8 +31,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-cin);
-  color: var(--color-ivory);
+  background: var(--color-fen);
+  color: var(--color-ink);
 }
 
 /* ---------- keyframes ---------- */

@@ -42,7 +42,7 @@ export default function Milestones() {
               <h3 className="mt-5 font-serif-sc text-lg font-bold text-ivory">{m.title}</h3>
               <p className="mt-3 text-[13px] leading-7 text-ivory-dim">{m.note}</p>
               <div className="mt-6 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rotate-45 bg-cin opacity-70 transition-transform duration-400 group-hover:scale-150" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-fen opacity-80 transition-transform duration-400 group-hover:scale-150" />
                 <span className="h-px flex-1 bg-ivory/10" />
               </div>
             </article>

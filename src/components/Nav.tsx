@@ -48,7 +48,7 @@ export default function Nav() {
             </a>
           ))}
           <span className="hidden items-center gap-2 border border-ivory/15 px-3 py-1.5 text-[10px] tracking-[0.25em] text-gold md:flex">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cin" />
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fen" />
             2000 — 2026
           </span>
         </nav>

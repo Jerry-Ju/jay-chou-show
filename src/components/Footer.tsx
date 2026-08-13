@@ -63,7 +63,9 @@ export default function Footer() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-ivory/10 pt-7 text-[11px] tracking-wider text-ivory-dim/70 sm:flex-row sm:items-center">
           <span>周杰倫 · 专辑志 — 歌迷致敬作品,与杰威尔音乐 / 官方渠道无关</span>
-          <span className="tabular-nums">© 2000 – 2026 · 范特西仍在运转 ♪</span>
+          <span className="tabular-nums">
+            © 2000 – 2026 · 范特西仍在运转 <span className="text-fen">♪</span>
+          </span>
         </div>
       </div>
     </footer>

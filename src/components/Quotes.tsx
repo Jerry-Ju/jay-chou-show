@@ -50,16 +50,22 @@ export default function Quotes() {
           </blockquote>
         </div>
 
-        {/* brush swash */}
+        {/* brush swash · 朱砂落粉 */}
         <div className="mt-4 flex justify-center" aria-hidden="true">
-          <svg viewBox="0 0 320 24" className="h-5 w-64 text-cin">
+          <svg viewBox="0 0 320 24" className="h-5 w-64">
+            <defs>
+              <linearGradient id="swash-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#c9502e" />
+                <stop offset="100%" stopColor="#ee8fa8" />
+              </linearGradient>
+            </defs>
             <path
               d="M6 16 C 90 5, 210 22, 314 9"
-              stroke="currentColor"
+              stroke="url(#swash-grad)"
               strokeWidth="5"
               fill="none"
               strokeLinecap="round"
-              opacity="0.65"
+              opacity="0.7"
             />
           </svg>
         </div>
