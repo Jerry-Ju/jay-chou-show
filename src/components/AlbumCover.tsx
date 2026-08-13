@@ -55,6 +55,23 @@ function Pattern({ kind }: { kind: PatternKind }) {
           })}
         </g>
       );
+    case "rays":
+      return (
+        <g stroke="currentColor" strokeWidth="0.9">
+          {Array.from({ length: 16 }, (_, i) => {
+            const a = (i * Math.PI) / 8;
+            return (
+              <line
+                key={i}
+                x1={50 + Math.cos(a) * 13}
+                y1={50 + Math.sin(a) * 13}
+                x2={50 + Math.cos(a) * 74}
+                y2={50 + Math.sin(a) * 74}
+              />
+            );
+          })}
+        </g>
+      );
   }
 }
 

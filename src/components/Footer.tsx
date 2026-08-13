@@ -22,7 +22,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="mt-7 max-w-xl text-sm leading-8 text-ivory-dim">
-              这是一页由歌迷整理的非官方致敬页面:十五张专辑、一句句歌词、一个个年份,
+              这是一页由歌迷整理的非官方致敬页面:十六张专辑、一句句歌词、一个个年份,
               资料均整理自公开报道与唱片信息。若有疏漏,请以官方发行资料为准——
               但那份第一次听到《简单爱》时的心跳,是每个人自己的版本。
             </p>

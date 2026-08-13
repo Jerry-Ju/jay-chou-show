@@ -52,7 +52,7 @@ export default function Milestones() {
           <article className="flex w-[240px] shrink-0 snap-start flex-col items-start justify-center border border-dashed border-ivory/15 p-7">
             <span className="font-brush text-3xl text-ivory-dim">未完待续</span>
             <p className="mt-3 text-xs leading-6 text-ivory-dim/70">
-              第十六张专辑仍在路上——哥的音乐,还没写完。
+              第十七张专辑仍在路上——太阳之子的心里,太阳一直都在。
             </p>
           </article>
         </div>

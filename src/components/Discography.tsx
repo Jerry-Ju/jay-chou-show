@@ -38,7 +38,7 @@ export default function Discography() {
             </div>
             <h2 className="mt-4 font-brush text-5xl leading-tight text-ivory md:text-7xl">专辑图鉴</h2>
             <p className="mt-3 max-w-lg text-sm leading-7 text-ivory-dim">
-              十五张专辑按发行顺序排列。点开任何一张,左边会换上它的封面、曲目与故事。
+              十六张专辑按发行顺序排列。点开任何一张,左边会换上它的封面、曲目与故事。
             </p>
           </div>
           {/* decade filter */}
@@ -124,7 +124,7 @@ export default function Discography() {
                 ← 上一张
               </button>
               <span className="tabular-nums tracking-widest">
-                {String(idx + 1).padStart(2, "0")} / 15
+                {String(idx + 1).padStart(2, "0")} / {String(albums.length).padStart(2, "0")}
               </span>
               <button
                 onClick={() => setSelectedId(albums[Math.min(albums.length - 1, idx + 1)].id)}
@@ -201,7 +201,7 @@ export default function Discography() {
             })}
           </ul>
           <p className="mt-4 text-[11px] leading-5 text-ivory-dim/70">
-            ※ 以上为十五张「录音室专辑」。精选辑、电影原声带与单曲(如《千山万水》《天地一斗》)未列入本志。
+            ※ 以上为十六张「录音室专辑」。精选辑、电影原声带与单曲(如《千山万水》《天地一斗》)未列入本志。
           </p>
         </div>
       </div>

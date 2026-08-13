@@ -89,7 +89,7 @@ export default function Hero() {
                 专 辑 志
               </span>
               <ScrambleText
-                text="THE DISCOGRAPHY · 2000 — 2022"
+                text="THE DISCOGRAPHY · 2000 — 2026"
                 className="text-xs tracking-[0.3em] text-gold"
               />
             </div>
@@ -97,8 +97,8 @@ export default function Hero() {
 
           <Reveal delay={250}>
             <p className="mt-7 max-w-xl text-sm leading-7 text-ivory-dim md:text-[15px]">
-              从二〇〇〇年那张同名专辑《Jay》,到二〇二二年把卢浮宫写进歌里的《最伟大的作品》——
-              十五张录音室专辑、一百六十二首曲目,构成华语流行乐最辽阔的一座「范特西」。
+              从二〇〇〇年那张同名专辑《Jay》,到二〇二六年以十三首歌致敬三十幅名画的《太阳之子》——
+              十六张录音室专辑、一百七十五首曲目,构成华语流行乐最辽阔的一座「范特西」。
               这一页,替你把它重新摆上唱机。
             </p>
           </Reveal>
@@ -125,9 +125,9 @@ export default function Hero() {
 
           <Reveal delay={420}>
             <div className="mt-12 flex max-w-md items-center justify-between gap-6 border-t border-ivory/10 pt-7">
-              <Stat n="15" unit="张" label="录音室专辑" />
+              <Stat n="16" unit="张" label="录音室专辑" />
               <span className="h-10 w-px bg-ivory/10" />
-              <Stat n="162" unit="首" label="专辑曲目" />
+              <Stat n="175" unit="首" label="专辑曲目" />
               <span className="h-10 w-px bg-ivory/10" />
               <Stat n="15" unit="座" label="金曲奖" />
             </div>
@@ -150,7 +150,7 @@ export default function Hero() {
               <div className="absolute -bottom-5 -left-2 border border-gold/30 bg-ink/85 px-5 py-3 backdrop-blur-sm sm:-left-8">
                 <div className="text-[10px] tracking-[0.3em] text-gold">LATEST PRESSING</div>
                 <div className="mt-1 font-serif-sc text-sm text-ivory">
-                  第十五张《最伟大的作品》· 2022
+                  第十六张《太阳之子》· 2026
                 </div>
               </div>
             </div>

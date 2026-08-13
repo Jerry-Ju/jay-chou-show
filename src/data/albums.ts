@@ -1,4 +1,4 @@
-export type PatternKind = "stripes" | "dots" | "grid" | "rings" | "slash" | "cross";
+export type PatternKind = "stripes" | "dots" | "grid" | "rings" | "slash" | "cross" | "rays";
 
 export interface Album {
   id: number;
@@ -216,13 +216,26 @@ export const albums: Album[] = [
     tracks: ["最伟大的作品", "还在流浪", "说好不哭", "红颜如霜", "等你下课", "莫吉托", "我是如此相信"],
     desc: "睽违六年,把画布铺进卢浮宫与玛格利特。同名曲与艺术史对谈,《说好不哭》早已先行引爆,《莫吉托》则把哈瓦那的微醺带回华语乐坛。",
   },
+  {
+    id: 16,
+    year: 2026,
+    date: "2026.03.25",
+    title: "太阳之子",
+    en: "CHILDREN OF THE SUN",
+    char: "阳",
+    accent: "#e39b3a",
+    pattern: "rays",
+    count: 13,
+    tracks: ["太阳之子", "西西里", "那天下雨了", "湘女多情", "谁稀罕", "七月的极光", "爱琴海", "I Do", "圣徒", "女儿殿下", "淘金小镇", "乡间的路", "圣诞星"],
+    desc: "暌违近三年八个月的出道廿五周年纪念作,「太阳之子」取自张学友的幽默认证。十三首歌——十二首新作加特别收录的《圣诞星》——被画成十二幅画:中国风工笔、黑色电影、印象派极光与西部版画。同名主打 MV 致敬三十幅名画,由《阿凡达》特效团队 Wētā Workshop 操刀,制作费逼近一亿台币,创下华语乐坛 MV 新天花板。",
+  },
 ];
 
 export const decades = [
-  { key: "all", label: "全部", range: "2000 – 2022" },
+  { key: "all", label: "全部", range: "2000 – 2026" },
   { key: "2000", label: "千禧年代", range: "2000 – 2009" },
   { key: "2010", label: "一〇年代", range: "2010 – 2019" },
-  { key: "2020", label: "二〇年代", range: "2020 – 2022" },
+  { key: "2020", label: "二〇年代", range: "2020 – 2026" },
 ] as const;
 
 export type DecadeKey = (typeof decades)[number]["key"];
@@ -236,6 +249,7 @@ export const milestones = [
   { year: "2010", title: "跨时代", note: "出道第十年,同名专辑与「超时代」世界巡回宣告新纪元,再夺金曲最佳国语专辑。" },
   { year: "2016", title: "「告白气球」现象", note: "数字单曲席卷全球串流平台,YouTube 播放量突破两亿,成为华语歌的海外名片。" },
   { year: "2022", title: "《最伟大的作品》", note: "睽违六年的第15张专辑,预售即破纪录,把整部西方艺术史写进一首歌。" },
+  { year: "2026", title: "《太阳之子》回归", note: "3月25日,第16张专辑全球上线。MV 致敬三十幅名画、警探穿越画中追捕吸血鬼,《阿凡达》特效团队加持,华语 MV 制作再破天花板。" },
 ];
 
 export const quotes = [
@@ -243,10 +257,12 @@ export const quotes = [
   { text: "故事的小黄花,从出生那年就飘着。", from: "《晴天》", year: "2003 · 叶惠美" },
   { text: "缓缓飘落的枫叶像思念,我点燃烛火温暖岁末的秋天。", from: "《枫》", year: "2005 · 十一月的萧邦" },
   { text: "乘着风游荡在蓝天边,一片云掉落在我面前。", from: "《星晴》", year: "2000 · Jay" },
+  { text: "谁弹奏着灰黑协奏曲,蒙娜丽莎微笑着哭泣,救赎来临前始终不语。", from: "《太阳之子》", year: "2026 · 太阳之子" },
 ];
 
 export const tickerSongs = [
   "双截棍", "晴天", "七里香", "夜曲", "青花瓷", "稻香", "烟花易冷",
   "告白气球", "说好不哭", "最伟大的作品", "简单爱", "龙卷风", "东风破",
   "听妈妈的话", "兰亭序", "红尘客栈", "以父之名", "珊瑚海", "蒲公英的约定", "半岛铁盒",
+  "太阳之子", "西西里", "爱琴海", "圣徒", "那天下雨了",
 ];
