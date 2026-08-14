@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { albums, decades, type DecadeKey } from "../data/albums";
 import AlbumCover from "./AlbumCover";
 import Reveal from "./Reveal";
+import SongExplorer from "./SongExplorer";
 
 function inDecade(year: number, key: DecadeKey) {
   if (key === "all") return true;
@@ -205,6 +206,9 @@ export default function Discography() {
           </p>
         </div>
       </div>
+
+      {/* 逐曲细读 · 与当前选中专辑联动 */}
+      <SongExplorer album={album} />
     </section>
   );
 }
