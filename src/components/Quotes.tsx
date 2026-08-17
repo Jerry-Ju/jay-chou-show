@@ -16,7 +16,7 @@ export default function Quotes() {
   return (
     <section id="quotes" className="relative overflow-hidden border-y border-ivory/10">
       {/* layered backdrop */}
-      <div className="absolute inset-0 opacity-25">
+      <div className="quote-ink absolute inset-0 opacity-25">
         <img src={INK_IMG} alt="" className="h-full w-full object-cover" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/88 to-ink" />

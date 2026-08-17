@@ -65,6 +65,48 @@ html {
   scrollbar-color: rgba(238, 143, 168, 0.42) transparent;
 }
 
+/* ---------- 应援粉主题 ----------
+   樱粉笺纸为底、紫梅为墨、覆盆子为印、沉金点缀 */
+html[data-theme="pink"] {
+  --color-ink: #fbe9f1;
+  --color-ink-2: #f8d8e6;
+  --color-ink-3: #f2c4d8;
+  --color-ivory: #47202f;
+  --color-ivory-dim: #94617b;
+  --color-cin: #e04470;
+  --color-cin-deep: #bf2c57;
+  --color-gold: #b07f3a;
+  --color-fen: #ef6d99;
+  scrollbar-color: rgba(217, 79, 127, 0.5) transparent;
+}
+html[data-theme="pink"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(217, 79, 127, 0.5);
+}
+html[data-theme="pink"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(176, 38, 87, 0.82);
+}
+
+/* 主题切换时的全局平滑过渡 */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
+}
+
+/* 粉色主题下,水墨底图适度退隐 */
+[data-theme="pink"] .hero-ink {
+  opacity: 0.42;
+}
+[data-theme="pink"] .quote-ink {
+  opacity: 0.16;
+}
+
 /* ---------- keyframes ---------- */
 @keyframes vinyl-spin {
   from { transform: rotate(0deg); }

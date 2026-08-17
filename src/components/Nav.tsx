@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ThemeToggle, { type Theme } from "./ThemeToggle";
 
 const links = [
   { href: "#discography", label: "图鉴" },
@@ -7,7 +8,7 @@ const links = [
   { href: "#about", label: "关于" },
 ];
 
-export default function Nav() {
+export default function Nav({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -47,6 +48,7 @@ export default function Nav() {
               <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
+          <ThemeToggle theme={theme} onToggle={onToggle} />
           <span className="hidden items-center gap-2 border border-ivory/15 px-3 py-1.5 text-[10px] tracking-[0.25em] text-gold md:flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fen" />
             2000 — 2026

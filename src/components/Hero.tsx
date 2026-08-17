@@ -44,7 +44,7 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden">
       {/* ambient image, masked into the ink background */}
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-70 lg:w-[78%]"
+        className="hero-ink pointer-events-none absolute inset-y-0 right-0 w-full opacity-70 lg:w-[78%]"
         style={{
           maskImage: "linear-gradient(to left, rgba(0,0,0,0.9) 30%, transparent 96%)",
           WebkitMaskImage: "linear-gradient(to left, rgba(0,0,0,0.9) 30%, transparent 96%)",
