@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 export type Theme = "ink" | "pink" | "blue" | "green" | "red";
 
 const THEMES: {
@@ -22,8 +24,8 @@ export function nextTheme(t: Theme): Theme {
 }
 
 /**
- * 墨 / 粉 / 蓝 三主题切换:
- * 桌面端为分段控件,移动端收成一枚小印章按钮(显示下一个主题)。
+ * 主题下拉选择器(自定义 Select):
+ * 点击触发按钮展开五项主题,支持点击外部 / Esc 关闭。
  */
 export default function ThemeToggle({
   theme,
@@ -32,51 +34,108 @@ export default function ThemeToggle({
   theme: Theme;
   onSelect: (t: Theme) => void;
 }) {
-  const next = nextTheme(theme);
-  const nextMeta = THEMES.find((t) => t.key === next)!;
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const current = THEMES.find((t) => t.key === theme)!;
+
+  // 点击外部关闭
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <>
-      {/* 桌面:三段控件 */}
-      <div
-        role="group"
-        aria-label="切换页面主题"
-        className="hidden items-center border border-ivory/25 p-[3px] sm:flex"
-      >
-        {THEMES.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => theme !== t.key && onSelect(t.key)}
-            aria-pressed={theme === t.key}
-            title={t.name}
-            className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] tracking-[0.18em] transition-all duration-300 ${
-              theme === t.key
-                ? "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]"
-                : "text-ivory-dim hover:text-ivory"
-            }`}
-            style={theme === t.key ? { background: t.activeBg, color: t.activeText } : undefined}
-          >
-            <span
-              className="h-2 w-2 rounded-full ring-1 ring-ivory/30"
-              style={{ background: t.dot }}
-              aria-hidden="true"
-            />
-            {t.char}
-          </button>
-        ))}
-      </div>
-
-      {/* 移动端:单枚印章按钮,显示即将切换到的主题 */}
+    <div ref={wrapRef} className="relative">
+      {/* 触发按钮 */}
       <button
-        onClick={() => onSelect(next)}
-        aria-label={`切换到${nextMeta.name}`}
-        title={`切换到${nextMeta.name}`}
-        className="flex h-9 w-9 items-center justify-center border border-ivory/25 transition-all duration-300 hover:-rotate-6 hover:border-fen sm:hidden"
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`当前${current.name},点击切换`}
+        className={`flex items-center gap-2 border px-3 py-1.5 text-[12px] tracking-[0.12em] transition-all duration-300 ${
+          open
+            ? "border-gold/60 bg-ink-2 text-ivory"
+            : "border-ivory/25 text-ivory-dim hover:border-gold/50 hover:text-ivory"
+        }`}
       >
-        <span className="font-brush text-lg leading-none" style={{ color: nextMeta.dot }}>
-          {nextMeta.char}
-        </span>
+        <span
+          className="h-2.5 w-2.5 rounded-full ring-1 ring-ivory/30"
+          style={{ background: current.dot }}
+          aria-hidden="true"
+        />
+        <span className="hidden sm:inline">{current.name.replace("主题", "")}</span>
+        <span className="sm:hidden">{current.char}</span>
+        <svg
+          width="10"
+          height="10"
+          viewBox="0 0 10 10"
+          fill="none"
+          className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        >
+          <path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
-    </>
+
+      {/* 下拉菜单 */}
+      <div
+        role="listbox"
+        aria-label="选择页面主题"
+        className={`absolute right-0 top-full z-50 mt-2 w-48 origin-top-right border border-ivory/20 bg-ink-2 shadow-[0_18px_44px_-14px_rgba(0,0,0,0.55)] transition-all duration-200 ${
+          open
+            ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"
+        }`}
+      >
+        <div className="border-b border-ivory/10 px-3 py-2 text-[10px] tracking-[0.25em] text-ivory-dim">
+          切换主题 THEME
+        </div>
+        <ul>
+          {THEMES.map((t) => {
+            const active = t.key === theme;
+            return (
+              <li key={t.key}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => {
+                    onSelect(t.key);
+                    setOpen(false);
+                  }}
+                  className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-[12px] tracking-[0.08em] transition-colors duration-200 ${
+                    active ? "bg-ink-3 text-ivory" : "text-ivory-dim hover:bg-ink-3/60 hover:text-ivory"
+                  }`}
+                >
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-ivory/30"
+                    style={{ background: t.dot }}
+                    aria-hidden="true"
+                  />
+                  <span className="flex-1">{t.name}</span>
+                  {active && (
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-gold" aria-hidden="true">
+                      <path d="m2 6.5 2.5 2.5L10 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
