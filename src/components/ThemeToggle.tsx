@@ -1,4 +1,4 @@
-export type Theme = "ink" | "pink" | "blue";
+export type Theme = "ink" | "pink" | "blue" | "green";
 
 const THEMES: {
   key: Theme;
@@ -11,9 +11,10 @@ const THEMES: {
   { key: "ink", char: "墨", name: "墨色主题", dot: "#3a2c1e", activeBg: "#241b13", activeText: "#ede3cc" },
   { key: "pink", char: "粉", name: "粉色应援主题", dot: "#ef6d99", activeBg: "#f07ba0", activeText: "#47202f" },
   { key: "blue", char: "蓝", name: "夜曲蓝主题", dot: "#6fa3e8", activeBg: "#4a8ad8", activeText: "#0e1626" },
+  { key: "green", char: "绿", name: "七里香绿主题", dot: "#57b87f", activeBg: "#3fa36f", activeText: "#0f1f18" },
 ];
 
-const ORDER: Theme[] = ["ink", "pink", "blue"];
+const ORDER: Theme[] = ["ink", "pink", "blue", "green"];
 
 export function nextTheme(t: Theme): Theme {
   return ORDER[(ORDER.indexOf(t) + 1) % ORDER.length];

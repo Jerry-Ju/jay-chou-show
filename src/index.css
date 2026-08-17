@@ -113,6 +113,33 @@ html[data-theme="blue"]:hover::-webkit-scrollbar-thumb:hover {
   background-color: rgba(47, 99, 168, 0.85);
 }
 
+/* ---------- 七里香绿主题 ----------
+   深松夜色为底、雾玉为字、翠色为印、暖金点缀 */
+html[data-theme="green"] {
+  --color-ink: #0f1f18;
+  --color-ink-2: #152a20;
+  --color-ink-3: #1d362a;
+  --color-ivory: #e9f2ea;
+  --color-ivory-dim: #92ac9d;
+  --color-cin: #3fa36f;
+  --color-cin-deep: #2b7d52;
+  --color-gold: #c9ab64;
+  --color-fen: #ef8fa8;
+}
+html[data-theme="green"] ::selection {
+  background: #57b87f;
+  color: #0f1f18;
+}
+html[data-theme="green"] {
+  scrollbar-color: rgba(87, 184, 127, 0.42) transparent;
+}
+html[data-theme="green"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(87, 184, 127, 0.42);
+}
+html[data-theme="green"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(43, 125, 82, 0.85);
+}
+
 /* 主题切换时的全局平滑过渡 */
 html.theme-anim,
 html.theme-anim *,
@@ -140,6 +167,14 @@ html.theme-anim *::after {
 [data-theme="blue"] .quote-ink {
   opacity: 0.18;
   filter: saturate(0.75);
+}
+[data-theme="green"] .hero-ink {
+  opacity: 0.52;
+  filter: saturate(0.7) hue-rotate(-8deg);
+}
+[data-theme="green"] .quote-ink {
+  opacity: 0.18;
+  filter: saturate(0.7);
 }
 
 /* ---------- keyframes ---------- */
