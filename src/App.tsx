@@ -9,7 +9,8 @@ import type { Theme } from "./components/ThemeToggle";
 
 function readTheme(): Theme {
   try {
-    return localStorage.getItem("jay-theme") === "pink" ? "pink" : "ink";
+    const v = localStorage.getItem("jay-theme");
+    return v === "pink" || v === "blue" ? v : "ink";
   } catch {
     return "ink";
   }
@@ -37,12 +38,12 @@ export default function App() {
     return () => clearTimeout(t);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((t) => (t === "ink" ? "pink" : "ink"));
+  const selectTheme = (t: Theme) => setTheme(t);
 
   return (
     <div className="relative min-h-screen bg-ink font-body text-ivory">
       <div className="noise-overlay" aria-hidden="true" />
-      <Nav theme={theme} onToggle={toggleTheme} />
+      <Nav theme={theme} onSelect={selectTheme} />
       <main>
         <Hero />
         <Discography />

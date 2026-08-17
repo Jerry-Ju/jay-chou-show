@@ -86,6 +86,33 @@ html[data-theme="pink"]:hover::-webkit-scrollbar-thumb:hover {
   background-color: rgba(176, 38, 87, 0.82);
 }
 
+/* ---------- 夜曲蓝主题 ----------
+   深靛夜色为底、月白为字、月光金点缀 */
+html[data-theme="blue"] {
+  --color-ink: #0e1626;
+  --color-ink-2: #141f33;
+  --color-ink-3: #1b2942;
+  --color-ivory: #e8eef8;
+  --color-ivory-dim: #93a3bf;
+  --color-cin: #4a8ad8;
+  --color-cin-deep: #2f63a8;
+  --color-gold: #d9b56a;
+  --color-fen: #f094ab;
+}
+html[data-theme="blue"] ::selection {
+  background: #d9b56a;
+  color: #0e1626;
+}
+html[data-theme="blue"] {
+  scrollbar-color: rgba(90, 138, 216, 0.45) transparent;
+}
+html[data-theme="blue"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(90, 138, 216, 0.45);
+}
+html[data-theme="blue"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(47, 99, 168, 0.85);
+}
+
 /* 主题切换时的全局平滑过渡 */
 html.theme-anim,
 html.theme-anim *,
@@ -99,12 +126,20 @@ html.theme-anim *::after {
     stroke 0.5s ease !important;
 }
 
-/* 粉色主题下,水墨底图适度退隐 */
+/* 浅色主题下,水墨底图适度退隐 */
 [data-theme="pink"] .hero-ink {
   opacity: 0.42;
 }
 [data-theme="pink"] .quote-ink {
   opacity: 0.16;
+}
+[data-theme="blue"] .hero-ink {
+  opacity: 0.5;
+  filter: saturate(0.75);
+}
+[data-theme="blue"] .quote-ink {
+  opacity: 0.18;
+  filter: saturate(0.75);
 }
 
 /* ---------- keyframes ---------- */
