@@ -16,7 +16,7 @@
       /* 首帧前恢复主题选择,避免闪烁 */
       try {
         var t = localStorage.getItem("jay-theme");
-        if (t === "pink" || t === "blue" || t === "green") {
+        if (t === "pink" || t === "blue" || t === "green" || t === "red") {
           document.documentElement.setAttribute("data-theme", t);
         }
       } catch (e) {}

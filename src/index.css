@@ -140,6 +140,33 @@ html[data-theme="green"]:hover::-webkit-scrollbar-thumb:hover {
   background-color: rgba(43, 125, 82, 0.85);
 }
 
+/* ---------- 满城金甲红主题 ----------
+   朱漆夜色为底、暖玉白为字、亮金点缀 */
+html[data-theme="red"] {
+  --color-ink: #2a0f12;
+  --color-ink-2: #341418;
+  --color-ink-3: #411a1f;
+  --color-ivory: #f6e8dd;
+  --color-ivory-dim: #cf9f96;
+  --color-cin: #e8563f;
+  --color-cin-deep: #c23d28;
+  --color-gold: #e0b45f;
+  --color-fen: #f298ad;
+}
+html[data-theme="red"] ::selection {
+  background: #e0b45f;
+  color: #2a0f12;
+}
+html[data-theme="red"] {
+  scrollbar-color: rgba(232, 86, 63, 0.45) transparent;
+}
+html[data-theme="red"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(232, 86, 63, 0.45);
+}
+html[data-theme="red"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(194, 61, 40, 0.85);
+}
+
 /* 主题切换时的全局平滑过渡 */
 html.theme-anim,
 html.theme-anim *,
@@ -175,6 +202,14 @@ html.theme-anim *::after {
 [data-theme="green"] .quote-ink {
   opacity: 0.18;
   filter: saturate(0.7);
+}
+[data-theme="red"] .hero-ink {
+  opacity: 0.55;
+  filter: saturate(0.8);
+}
+[data-theme="red"] .quote-ink {
+  opacity: 0.2;
+  filter: saturate(0.8);
 }
 
 /* ---------- keyframes ---------- */
