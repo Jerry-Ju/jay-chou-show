@@ -5,6 +5,7 @@ import Discography from "./components/Discography";
 import Quotes from "./components/Quotes";
 import Milestones from "./components/Milestones";
 import Footer from "./components/Footer";
+import DuskAmbient from "./components/DuskAmbient";
 import type { Theme } from "./components/ThemeToggle";
 
 function readTheme(): Theme {
@@ -41,7 +42,9 @@ export default function App() {
   const selectTheme = (t: Theme) => setTheme(t);
 
   return (
-    <div className="relative min-h-screen bg-ink font-body text-ivory">
+    /* 注意:根节点不铺背景色,让 body 底色承接,暮色主题的星野与光晕(z-index:-1)才能透出 */
+    <div className="relative min-h-screen font-body text-ivory">
+      <DuskAmbient />
       <div className="noise-overlay" aria-hidden="true" />
       <Nav theme={theme} onSelect={selectTheme} />
       <main>

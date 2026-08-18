@@ -76,7 +76,7 @@ export default function Hero() {
 
           <Reveal delay={90}>
             <h1 className="mt-6 flex items-start gap-4">
-              <span className="font-brush text-[5.2rem] leading-[0.95] text-ivory sm:text-8xl lg:text-9xl">
+              <span className="duo-text font-brush text-[5.2rem] leading-[0.95] text-ivory sm:text-8xl lg:text-9xl">
                 周杰倫
               </span>
               <span

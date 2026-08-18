@@ -17,7 +17,7 @@ export default function Footer() {
             <div className="flex items-center gap-4">
               <Vinyl className="w-16 shrink-0" />
               <div>
-                <h2 className="font-brush text-4xl leading-tight text-ivory md:text-5xl">音乐,依然在。</h2>
+                <h2 className="duo-text font-brush text-4xl leading-tight text-ivory md:text-5xl">音乐,依然在。</h2>
                 <p className="mt-1 text-[11px] tracking-[0.3em] text-gold">STILL ON THE TURNTABLE</p>
               </div>
             </div>

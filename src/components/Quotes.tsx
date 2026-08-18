@@ -38,7 +38,7 @@ export default function Quotes() {
 
         <div className="mt-12 min-h-[190px] md:min-h-[170px]">
           <blockquote key={i} className="animate-quote">
-            <p className="font-brush text-3xl leading-snug text-ivory sm:text-4xl md:text-[2.9rem]">
+            <p className="duo-text font-brush text-3xl leading-snug text-ivory sm:text-4xl md:text-[2.9rem]">
               「{q.text}」
             </p>
             <footer className="mt-7 flex items-center justify-center gap-3 text-sm text-ivory-dim">
@@ -55,8 +55,8 @@ export default function Quotes() {
           <svg viewBox="0 0 320 24" className="h-5 w-64">
             <defs>
               <linearGradient id="swash-grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#c9502e" />
-                <stop offset="100%" stopColor="#ee8fa8" />
+                <stop offset="0%" style={{ stopColor: "var(--swash-a)" }} />
+                <stop offset="100%" style={{ stopColor: "var(--swash-b)" }} />
               </linearGradient>
             </defs>
             <path

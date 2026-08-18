@@ -188,10 +188,11 @@ html[data-theme="dusk"] {
   scrollbar-color: rgba(240, 123, 160, 0.45) transparent;
 }
 html[data-theme="dusk"]:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(240, 123, 160, 0.45);
+  background: linear-gradient(180deg, rgba(240, 123, 160, 0.6), rgba(111, 163, 232, 0.6)) padding-box;
 }
 html[data-theme="dusk"]:hover::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(217, 87, 132, 0.85);
+  background: linear-gradient(180deg, rgba(232, 93, 140, 0.9), rgba(78, 138, 220, 0.9)) padding-box;
+  border-right-width: 0;
 }
 
 /* 主题切换时的全局平滑过渡 */
@@ -245,6 +246,83 @@ html.theme-anim *::after {
 [data-theme="dusk"] .quote-ink {
   opacity: 0.2;
   filter: saturate(0.8);
+}
+
+/* ---------- 暮色粉蓝 · 氛围层 ----------
+   左下樱粉暮光、右上月色蓝光晕,加一层缓闪的星野 */
+.dusk-glow,
+.dusk-stars {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+html[data-theme="dusk"] .dusk-glow,
+html[data-theme="dusk"] .dusk-stars {
+  opacity: 1;
+}
+.dusk-glow {
+  border-radius: 9999px;
+}
+.dusk-glow-pink {
+  left: -18vw;
+  bottom: -24vh;
+  width: 76vw;
+  height: 76vw;
+  background: radial-gradient(circle, rgba(240, 123, 160, 0.2) 0%, transparent 62%);
+  animation: drift-slow 12s ease-in-out infinite;
+}
+.dusk-glow-blue {
+  right: -20vw;
+  top: -28vh;
+  width: 84vw;
+  height: 84vw;
+  background: radial-gradient(circle, rgba(111, 163, 232, 0.18) 0%, transparent 62%);
+  animation: drift-slow 15s ease-in-out infinite reverse;
+}
+.dusk-stars {
+  inset: 0;
+}
+.dusk-stars-inner {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(255, 231, 240, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 64%, rgba(255, 214, 229, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 38% 12%, rgba(255, 240, 246, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 47% 82%, rgba(255, 214, 229, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 58% 30%, rgba(255, 231, 240, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 58%, rgba(255, 224, 236, 0.65) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 78% 16%, rgba(224, 236, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 42%, rgba(205, 224, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 92% 74%, rgba(224, 236, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 86%, rgba(205, 224, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 31% 40%, rgba(240, 232, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 71% 88%, rgba(255, 231, 240, 0.65) 50%, transparent 51%);
+  animation: star-twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes star-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+/* ---------- 暮色粉蓝 · 双色题字 ---------- */
+html[data-theme="dusk"] .duo-text {
+  background-image: linear-gradient(100deg, #f7aec6 6%, #efe0ef 48%, #a9c9f2 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 词话笔触的起落色(可随主题变化) */
+:root {
+  --swash-a: #c9502e;
+  --swash-b: #ee8fa8;
+}
+html[data-theme="dusk"] {
+  --swash-a: #f07ba0;
+  --swash-b: #6fa3e8;
 }
 
 /* ---------- keyframes ---------- */
