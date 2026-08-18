@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17130f;
+  --color-ink-2: #201a14;
+  --color-ink-3: #2a221a;
+  --color-ivory: #ede3cc;
+  --color-ivory-dim: #b3a88e;
+  --color-cin: #c9502e;
+  --color-cin-deep: #a03a20;
+  --color-gold: #c9a25e;
+  --color-fen: #ee8fa8;
+  --color-fen-deep: #d76f8c;
+
+  --font-brush: "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif-sc: "Noto Serif SC", "Songti SC", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-fen);
+  color: var(--color-ink);
+}
+
+/* ---------- 页面滚动条(应援色) ----------
+   默认透明;鼠标移入页面显示 4px 半透明粉;
+   悬停滚动条本身加宽至 5px 并加深 */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-right: 1px solid transparent; /* 视觉宽度 4px */
+  background-clip: padding-box;
+  border-radius: 3px;
+  transition: background-color 0.35s ease;
+}
+html:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(238, 143, 168, 0.45);
+}
+html:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(224, 96, 131, 0.82);
+  border-right-width: 0; /* 悬停加宽至 5px */
+}
+
+/* Firefox 降级 */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 143, 168, 0.42) transparent;
+}
+
+/* ---------- 应援粉主题 ----------
+   樱粉笺纸为底、紫梅为墨、覆盆子为印、沉金点缀 */
+html[data-theme="pink"] {
+  --color-ink: #fbe9f1;
+  --color-ink-2: #f8d8e6;
+  --color-ink-3: #f2c4d8;
+  --color-ivory: #47202f;
+  --color-ivory-dim: #94617b;
+  --color-cin: #e04470;
+  --color-cin-deep: #bf2c57;
+  --color-gold: #b07f3a;
+  --color-fen: #ef6d99;
+  scrollbar-color: rgba(217, 79, 127, 0.5) transparent;
+}
+html[data-theme="pink"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(217, 79, 127, 0.5);
+}
+html[data-theme="pink"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(176, 38, 87, 0.82);
+}
+
+/* ---------- 夜曲蓝主题 ----------
+   深靛夜色为底、月白为字、月光金点缀 */
+html[data-theme="blue"] {
+  --color-ink: #0e1626;
+  --color-ink-2: #141f33;
+  --color-ink-3: #1b2942;
+  --color-ivory: #e8eef8;
+  --color-ivory-dim: #93a3bf;
+  --color-cin: #4a8ad8;
+  --color-cin-deep: #2f63a8;
+  --color-gold: #d9b56a;
+  --color-fen: #f094ab;
+}
+html[data-theme="blue"] ::selection {
+  background: #d9b56a;
+  color: #0e1626;
+}
+html[data-theme="blue"] {
+  scrollbar-color: rgba(90, 138, 216, 0.45) transparent;
+}
+html[data-theme="blue"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(90, 138, 216, 0.45);
+}
+html[data-theme="blue"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(47, 99, 168, 0.85);
+}
+
+/* ---------- 七里香绿主题 ----------
+   深松夜色为底、雾玉为字、翠色为印、暖金点缀 */
+html[data-theme="green"] {
+  --color-ink: #0f1f18;
+  --color-ink-2: #152a20;
+  --color-ink-3: #1d362a;
+  --color-ivory: #e9f2ea;
+  --color-ivory-dim: #92ac9d;
+  --color-cin: #3fa36f;
+  --color-cin-deep: #2b7d52;
+  --color-gold: #c9ab64;
+  --color-fen: #ef8fa8;
+}
+html[data-theme="green"] ::selection {
+  background: #57b87f;
+  color: #0f1f18;
+}
+html[data-theme="green"] {
+  scrollbar-color: rgba(87, 184, 127, 0.42) transparent;
+}
+html[data-theme="green"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(87, 184, 127, 0.42);
+}
+html[data-theme="green"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(43, 125, 82, 0.85);
+}
+
+/* ---------- 满城金甲红主题 ----------
+   朱漆夜色为底、暖玉白为字、亮金点缀 */
+html[data-theme="red"] {
+  --color-ink: #2a0f12;
+  --color-ink-2: #341418;
+  --color-ink-3: #411a1f;
+  --color-ivory: #f6e8dd;
+  --color-ivory-dim: #cf9f96;
+  --color-cin: #e8563f;
+  --color-cin-deep: #c23d28;
+  --color-gold: #e0b45f;
+  --color-fen: #f298ad;
+}
+html[data-theme="red"] ::selection {
+  background: #e0b45f;
+  color: #2a0f12;
+}
+html[data-theme="red"] {
+  scrollbar-color: rgba(232, 86, 63, 0.45) transparent;
+}
+html[data-theme="red"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(232, 86, 63, 0.45);
+}
+html[data-theme="red"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(194, 61, 40, 0.85);
+}
+
+/* ---------- 暮色粉蓝主题 ----------
+   深海夜蓝为底、樱粉为印、月色蓝点金 */
+html[data-theme="dusk"] {
+  --color-ink: #131c31;
+  --color-ink-2: #1a2542;
+  --color-ink-3: #223054;
+  --color-ivory: #f2e9f0;
+  --color-ivory-dim: #a9aecb;
+  --color-cin: #f07ba0;
+  --color-cin-deep: #d95784;
+  --color-gold: #9ec3ef;
+  --color-fen: #f7a8c0;
+}
+html[data-theme="dusk"] ::selection {
+  background: #f07ba0;
+  color: #131c31;
+}
+html[data-theme="dusk"] {
+  scrollbar-color: rgba(240, 123, 160, 0.45) transparent;
+}
+html[data-theme="dusk"]:hover::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(240, 123, 160, 0.6), rgba(111, 163, 232, 0.6)) padding-box;
+}
+html[data-theme="dusk"]:hover::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(232, 93, 140, 0.9), rgba(78, 138, 220, 0.9)) padding-box;
+  border-right-width: 0;
+}
+
+/* 主题切换时的全局平滑过渡 */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
+}
+
+/* 浅色主题下,水墨底图适度退隐 */
+[data-theme="pink"] .hero-ink {
+  opacity: 0.42;
+}
+[data-theme="pink"] .quote-ink {
+  opacity: 0.16;
+}
+[data-theme="blue"] .hero-ink {
+  opacity: 0.5;
+  filter: saturate(0.75);
+}
+[data-theme="blue"] .quote-ink {
+  opacity: 0.18;
+  filter: saturate(0.75);
+}
+[data-theme="green"] .hero-ink {
+  opacity: 0.52;
+  filter: saturate(0.7) hue-rotate(-8deg);
+}
+[data-theme="green"] .quote-ink {
+  opacity: 0.18;
+  filter: saturate(0.7);
+}
+[data-theme="red"] .hero-ink {
+  opacity: 0.55;
+  filter: saturate(0.8);
+}
+[data-theme="red"] .quote-ink {
+  opacity: 0.2;
+  filter: saturate(0.8);
+}
+[data-theme="dusk"] .hero-ink {
+  opacity: 0.55;
+  filter: saturate(0.8);
+}
+[data-theme="dusk"] .quote-ink {
+  opacity: 0.2;
+  filter: saturate(0.8);
+}
+
+/* ---------- 暮色粉蓝 · 氛围层 ----------
+   左下樱粉暮光、右上月色蓝光晕,加一层缓闪的星野 */
+.dusk-glow,
+.dusk-stars {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+html[data-theme="dusk"] .dusk-glow,
+html[data-theme="dusk"] .dusk-stars {
+  opacity: 1;
+}
+.dusk-glow {
+  border-radius: 9999px;
+}
+.dusk-glow-pink {
+  left: -18vw;
+  bottom: -24vh;
+  width: 76vw;
+  height: 76vw;
+  background: radial-gradient(circle, rgba(240, 123, 160, 0.2) 0%, transparent 62%);
+  animation: drift-slow 12s ease-in-out infinite;
+}
+.dusk-glow-blue {
+  right: -20vw;
+  top: -28vh;
+  width: 84vw;
+  height: 84vw;
+  background: radial-gradient(circle, rgba(111, 163, 232, 0.18) 0%, transparent 62%);
+  animation: drift-slow 15s ease-in-out infinite reverse;
+}
+.dusk-stars {
+  inset: 0;
+}
+.dusk-stars-inner {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(255, 231, 240, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 64%, rgba(255, 214, 229, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 38% 12%, rgba(255, 240, 246, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 47% 82%, rgba(255, 214, 229, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 58% 30%, rgba(255, 231, 240, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 58%, rgba(255, 224, 236, 0.65) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 78% 16%, rgba(224, 236, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 42%, rgba(205, 224, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 92% 74%, rgba(224, 236, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 86%, rgba(205, 224, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 31% 40%, rgba(240, 232, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 71% 88%, rgba(255, 231, 240, 0.65) 50%, transparent 51%);
+  animation: star-twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes star-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+/* ---------- 暮色粉蓝 · 双色题字 ---------- */
+html[data-theme="dusk"] .duo-text {
+  background-image: linear-gradient(100deg, #f7aec6 6%, #efe0ef 48%, #a9c9f2 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 词话笔触的起落色(可随主题变化) */
+:root {
+  --swash-a: #c9502e;
+  --swash-b: #ee8fa8;
+}
+html[data-theme="dusk"] {
+  --swash-a: #f07ba0;
+  --swash-b: #6fa3e8;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes quote-in {
+  from { opacity: 0; transform: translateY(26px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 -20% 0); }
+}
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes seal-pulse {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(-6deg) scale(1.06); }
+}
+@keyframes drift-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+
+.animate-vinyl { animation: vinyl-spin 14s linear infinite; }
+.animate-marquee { animation: marquee-x 46s linear infinite; }
+.animate-quote { animation: quote-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-detail { animation: detail-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-seal { animation: seal-pulse 5s ease-in-out infinite; }
+.animate-drift { animation: drift-slow 7s ease-in-out infinite; }
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--rv-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- vinyl grooves ---------- */
+.vinyl-disc {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 50% 50%, #2b2620 0%, #14110d 42%, #0c0a08 100%);
+  box-shadow:
+    0 0 0 1px rgba(201, 162, 94, 0.25),
+    0 30px 80px -20px rgba(0, 0, 0, 0.85),
+    inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+.vinyl-sheen {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(237, 227, 204, 0.14) 40deg,
+    transparent 90deg,
+    transparent 180deg,
+    rgba(201, 162, 94, 0.12) 220deg,
+    transparent 270deg
+  );
+}
+
+/* ---------- noise overlay ---------- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- vertical chinese ---------- */
+.v-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- thin scrollbar for rails ---------- */
+.rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 94, 0.4) transparent;
+}
+.rail-scroll::-webkit-scrollbar { height: 6px; }
+.rail-scroll::-webkit-scrollbar-thumb { background: rgba(201, 162, 94, 0.35); border-radius: 3px; }
+.rail-scroll::-webkit-scrollbar-track { background: rgba(237, 227, 204, 0.06); }
+
+/* ---------- track chips ---------- */
+.chip:hover {
+  border-color: color-mix(in srgb, var(--acc, #c9a25e) 55%, transparent);
+  color: var(--color-ivory);
+  background: color-mix(in srgb, var(--acc, #c9a25e) 12%, transparent);
+  transform: translateY(-1px);
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-vinyl, .animate-marquee, .animate-quote, .animate-detail, .animate-seal, .animate-drift {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
