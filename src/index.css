@@ -167,6 +167,33 @@ html[data-theme="red"]:hover::-webkit-scrollbar-thumb:hover {
   background-color: rgba(194, 61, 40, 0.85);
 }
 
+/* ---------- 暮色粉蓝主题 ----------
+   深海夜蓝为底、樱粉为印、月色蓝点金 */
+html[data-theme="dusk"] {
+  --color-ink: #131c31;
+  --color-ink-2: #1a2542;
+  --color-ink-3: #223054;
+  --color-ivory: #f2e9f0;
+  --color-ivory-dim: #a9aecb;
+  --color-cin: #f07ba0;
+  --color-cin-deep: #d95784;
+  --color-gold: #9ec3ef;
+  --color-fen: #f7a8c0;
+}
+html[data-theme="dusk"] ::selection {
+  background: #f07ba0;
+  color: #131c31;
+}
+html[data-theme="dusk"] {
+  scrollbar-color: rgba(240, 123, 160, 0.45) transparent;
+}
+html[data-theme="dusk"]:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(240, 123, 160, 0.45);
+}
+html[data-theme="dusk"]:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(217, 87, 132, 0.85);
+}
+
 /* 主题切换时的全局平滑过渡 */
 html.theme-anim,
 html.theme-anim *,
@@ -208,6 +235,14 @@ html.theme-anim *::after {
   filter: saturate(0.8);
 }
 [data-theme="red"] .quote-ink {
+  opacity: 0.2;
+  filter: saturate(0.8);
+}
+[data-theme="dusk"] .hero-ink {
+  opacity: 0.55;
+  filter: saturate(0.8);
+}
+[data-theme="dusk"] .quote-ink {
   opacity: 0.2;
   filter: saturate(0.8);
 }

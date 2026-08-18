@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export type Theme = "ink" | "pink" | "blue" | "green" | "red";
+export type Theme = "ink" | "pink" | "blue" | "green" | "red" | "dusk";
 
 const THEMES: {
   key: Theme;
@@ -15,9 +15,10 @@ const THEMES: {
   { key: "blue", char: "蓝", name: "夜曲蓝主题", dot: "#6fa3e8", activeBg: "#4a8ad8", activeText: "#0e1626" },
   { key: "green", char: "绿", name: "七里香绿主题", dot: "#57b87f", activeBg: "#3fa36f", activeText: "#0f1f18" },
   { key: "red", char: "红", name: "满城金甲红主题", dot: "#e8563f", activeBg: "#e8563f", activeText: "#2a0f12" },
+  { key: "dusk", char: "暮", name: "暮色粉蓝主题", dot: "linear-gradient(135deg, #f07ba0 50%, #6fa3e8 50%)", activeBg: "#f07ba0", activeText: "#131c31" },
 ];
 
-const ORDER: Theme[] = ["ink", "pink", "blue", "green", "red"];
+const ORDER: Theme[] = ["ink", "pink", "blue", "green", "red", "dusk"];
 
 export function nextTheme(t: Theme): Theme {
   return ORDER[(ORDER.indexOf(t) + 1) % ORDER.length];
@@ -25,7 +26,7 @@ export function nextTheme(t: Theme): Theme {
 
 /**
  * 主题下拉选择器(自定义 Select):
- * 点击触发按钮展开五项主题,支持点击外部 / Esc 关闭。
+ * 点击触发按钮展开六项主题,支持点击外部 / Esc 关闭。
  */
 export default function ThemeToggle({
   theme,

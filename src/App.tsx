@@ -10,7 +10,7 @@ import type { Theme } from "./components/ThemeToggle";
 function readTheme(): Theme {
   try {
     const v = localStorage.getItem("jay-theme");
-    return v === "pink" || v === "blue" || v === "green" || v === "red" ? v : "ink";
+    return v === "pink" || v === "blue" || v === "green" || v === "red" || v === "dusk" ? v : "ink";
   } catch {
     return "ink";
   }
